@@ -1,0 +1,65 @@
+.movie-card {
+  display: flex; flex-direction: column;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  cursor: pointer;
+}
+.movie-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.card-poster-wrap {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  background: var(--bg3);
+}
+.card-poster-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.movie-card:hover .card-poster-wrap img { transform: scale(1.06); }
+
+.card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(229,9,20,0.85) 0%, transparent 60%);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 1rem;
+  opacity: 0; transition: opacity 0.3s;
+}
+.movie-card:hover .card-overlay { opacity: 1; }
+.card-view {
+  font-size: 0.8rem; font-weight: 600;
+  color: #fff; letter-spacing: 0.05em;
+}
+
+.card-type {
+  position: absolute; top: 0.6rem; left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(10,10,15,0.85);
+  color: var(--accent2);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255,107,53,0.3);
+}
+
+.card-info { padding: 0.75rem; }
+.card-title {
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--ink); line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+  margin-bottom: 0.3rem;
+}
+.card-year {
+  font-family: var(--font-mono);
+  font-size: 0.72rem; color: var(--ink3);
+}
